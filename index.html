@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111418">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Accordeur">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icone-180.png">
+  <title>Accordeur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <button id="demarrer" type="button">🎤 Démarrer le micro</button>
+    <div class="choix" role="group" aria-label="Accordage">
+      <button id="standard" type="button">Standard</button>
+      <button id="dropD" type="button">Drop D</button>
+    </div>
+
+    <div id="note">–</div>
+    <div id="detail">Joue une corde</div>
+
+    <svg id="jauge" viewBox="0 0 400 210" role="img" aria-label="Jauge d'écart en cents">
+      <path class="arc" d="M 30 190 A 170 170 0 0 1 370 190"/>
+      <path id="zone" class="zone"/>
+      <g id="graduations"></g>
+      <line id="aiguille" x1="200" y1="190" x2="200" y2="40"/>
+      <circle cx="200" cy="190" r="9"/>
+    </svg>
+
+    <div id="cents">&nbsp;</div>
+    <div id="message" aria-live="polite">&nbsp;</div>
+    <div id="risque" role="alert"></div>
+    <ol id="cordes"></ol>
+    <div id="mode"></div>
+    <div id="erreur" hidden>
+      <p id="texte-erreur"></p>
+      <button id="reessayer" type="button">Réessayer</button>
+    </div>
+  </main>
+  <script src="pitch.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
